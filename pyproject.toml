@@ -1,0 +1,61 @@
+[project]
+name = "f1-strategy-sim"
+version = "0.1.0"
+description = "Physics/statistics-based stochastic F1 race strategy and pit-window simulator."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+"fastf1>=3.4.0",
+"httpx>=0.27.0",
+"matplotlib>=3.9.0",
+"numpy>=2.0.0",
+"pandas>=2.2.0",
+"pyarrow>=17.0.0",
+"pydantic>=2.8.0",
+"pyyaml>=6.0.2",
+"scipy>=1.14.0",
+]
+
+[dependency-groups]
+dev = [
+"mypy>=1.11.0",
+"pytest>=8.3.0",
+"ruff>=0.6.0",
+"types-pyyaml>=6.0.12",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/f1_strategy_sim"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+disallow_any_generics = true
+no_implicit_reexport = true
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["fastf1.", "scipy."]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra -q --strict-markers"
+markers = [
+"live: marks tests requiring live HTTP/API access (excluded by default)",
+"physics: marks physical invariant and determinism tests",
+]

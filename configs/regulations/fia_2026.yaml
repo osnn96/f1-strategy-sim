@@ -1,0 +1,17 @@
+# 2026 Regulation Config — OPEN items in docs/VERIFICATION_LOG.md MUST stay NEEDS_VERIFICATION
+
+season_year: 2026
+grid_size: 20
+grid_size_status: NEEDS_VERIFICATION
+min_dry_compounds: 2
+allowed_dry_compounds: ["SOFT", "MEDIUM", "HARD"]
+points_table: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1]
+fuel_start_kg_range: [65.0, 110.0]
+m_burn_kg_per_lap_range: [1.0, 2.2]
+fuel_rules_status: NEEDS_VERIFICATION
+alpha_s_per_kg_prior:
+  mean: 0.030
+  std: 0.015
+  verification_status: NEEDS_VERIFICATION
+  source_note: "Wide uninformative prior pending V-01 verification of 2026 mass/energy rules."
+source_doc: "PENDING V-01..V-04 verification in docs/VERIFICATION_LOG.md"

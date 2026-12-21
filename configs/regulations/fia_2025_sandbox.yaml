@@ -1,0 +1,17 @@
+# 2025 Sandbox Regulation Config (for ETL, cleaning, and synthetic recovery ONLY)
+
+season_year: 2025
+grid_size: 20
+grid_size_status: VERIFIED
+min_dry_compounds: 2
+allowed_dry_compounds: ["SOFT", "MEDIUM", "HARD"]
+points_table: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1]
+fuel_start_kg_range: [95.0, 110.0]
+m_burn_kg_per_lap_range: [1.3, 2.0]
+fuel_rules_status: ESTIMATED
+alpha_s_per_kg_prior:
+  mean: 0.032
+  std: 0.008
+  verification_status: ESTIMATED
+  source_note: "Sandbox baseline prior (~0.03 s/kg); not used as hard truth for 2026."
+source_doc: "FIA 2025 Sporting & Technical Regulations (Sandbox calibration)"

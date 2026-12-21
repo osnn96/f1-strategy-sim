@@ -1,0 +1,28 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Local Data & API Caches (immutable Parquet / FastF1)
+data_cache/
+fastf1_cache/
+*.parquet
+!tests/fixtures/**/*.parquet
+
+# Reports & Outputs
+docs/reports/*.html
+docs/reports/*.png
+*.log
+
+# Notebooks & IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
